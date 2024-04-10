@@ -6,7 +6,7 @@
 class DbConnect
 {
 	private $server = 'db';
-	private $dbname = 'fullstackapp';
+	private $dbname = 'fullstackapp_react24k';
 	private $user = 'root';
 	private $pass = 'lionPass';
 

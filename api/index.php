@@ -1,9 +1,7 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-header('Access-Control-Allow-Origin: *'); 
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS'); // Allows specific HTTP methods
-header('Access-Control-Allow-Headers: Origin, Content-Type, X-Auth-Token, Authorization'); // Allows specific headers
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: *');
+header('Access-Control-Allow-Methods: GET, POST, PATCH, PUT, DELETE, OPTIONS');
 
 include 'DBConnect.php';
 //echo "Testing API";
@@ -52,7 +50,7 @@ switch ($method) {
     case "PUT":
       $user = json_decode( file_get_contents('php://input') );
       $sql = "UPDATE users SET name= :name, email =:email, mobile =:mobile, updated_at =:updated_at WHERE id = :id";
-      $stmt = $conn->prepare($sql);
+      $stmt = $connection->prepare($sql);
       $updated_at = date('Y-m-d');
       $stmt->bindParam(':id', $user->id);
       $stmt->bindParam(':name', $user->name);
@@ -72,8 +70,8 @@ switch ($method) {
       $sql = "DELETE FROM users WHERE id = :id";
       $path = explode('/', $_SERVER['REQUEST_URI']);
 
-      $stmt = $conn->prepare($sql);
-      $stmt->bindParam(':id', $path[3]);
+      $stmt = $connection->prepare($sql);
+      $stmt->bindParam(':id', $path[4]);
 
       if($stmt->execute()) {
           $response = ['status' => 1, 'message' => 'Record deleted successfully.'];
@@ -82,6 +80,5 @@ switch ($method) {
       }
       echo json_encode($response);
       break;
-
 
 }
