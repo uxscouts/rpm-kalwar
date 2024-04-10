@@ -22,7 +22,6 @@ function App() {
         <Routes>
           <Route index element={<ListUser />} />
           <Route path="user/create" element={<CreateUser />} />
-
           <Route path="user/:id/edit" element={<EditUser />} />
         </Routes>
       </BrowserRouter>

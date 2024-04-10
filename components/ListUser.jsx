@@ -1,61 +1,59 @@
-import axios from 'axios';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
-export default function ListUser() {
+const ListUser = () => {
   const [users, setUsers] = useState([]);
+
   useEffect(() => {
     getUsers();
   }, []);
 
-  function getUsers() {
-    axios.get(`http://localhost:8005/api/`).then(function (response) {
-      console.log(response.data);
-      setUsers(response.data);
-    });
-  }
-
-  const deleteUser = (id) => {
-    axios
-      .delete(`http://localhost:8005/api/user/${id}/delete`)
-      .then(function (response) {
-        console.log(response.data);
-        getUsers();
-      });
+  const getUsers = async () => {
+    const response = await axios.get('http://localhost:8005/api/');
+    setUsers(response.data);
   };
+
+  const deleteUser = async (id) => {
+    await axios.delete(`http://localhost:8005/api/index.php/user/${id}/delete`);
+    getUsers();
+  };
+
   return (
-    <div>
-      <h1>List Users</h1>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Mobile</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user, key) => (
-            <tr key={key}>
-              <td>{user.id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-              <td>{user.mobile}</td>
-              <td>
-                <Link
-                  to={`user/${user.id}/edit`}
-                  style={{ marginRight: '10px' }}
-                >
-                  Edit
-                </Link>
-                <button onClick={() => deleteUser(user.id)}>Delete</button>
-              </td>
+    <main>
+      <h2>List Users</h2>
+      <div className="users">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Edit</th>
+              <th>Delete</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.username}</td>
+                <td>{user.email}</td>
+                <td>{user.mobile}</td>
+                <td>
+                  <Link to={`user/${user.id}/edit`}>Edit</Link>
+                </td>
+                <td>
+                  <button onClick={() => deleteUser(user.id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </main>
   );
-}
+};
+
+export default ListUser;
